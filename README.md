@@ -1,6 +1,27 @@
 # Supply Chain Finance Data and Empirical Code
 
-This repository contains the reproducible data-processing pipeline, analysis-ready datasets, and empirical scripts for studying digital supply chain finance and corporate greenwashing among Chinese listed firms.
+This repository contains cleaned data, reproducible data-processing code, and empirical scripts for studying digital supply chain finance and corporate greenwashing among Chinese listed firms.
+
+## Research Question
+
+Does digital supply chain finance reduce corporate greenwashing, or does it mainly increase firms' green disclosure and promotion?
+
+## Data
+
+- Scope: Chinese listed firms, 2016-2024.
+- Final panel: 36,405 firm-year observations from 5,457 firms.
+- Main regression sample: 27,800 firm-year observations from 5,264 firms.
+- Unit of observation: firm-year.
+- Raw source files are not included. The repository includes cleaned panels that can be used directly.
+
+## Key Findings
+
+- Digital supply chain finance is significantly positively associated with greenwashing in firm and year fixed-effect regressions.
+- The association is concentrated in green talk: green disclosure and green wording increase.
+- Green action does not show a statistically significant increase in the main decomposition regression.
+- These results should be interpreted as fixed-effect associations, not as a completed causal identification design.
+
+![Key coefficient chart](docs/figures/key_coefficients.png)
 
 ## Repository Layout
 
@@ -9,23 +30,37 @@ This repository contains the reproducible data-processing pipeline, analysis-rea
 - `data/cleaned/base/`: cleaned base panels and regression panels.
 - `data/cleaned/final/`: final analysis panels used by the empirical scripts.
 - `results/final_empirical/`: compact CSV outputs from the final empirical runs.
-- `docs/`: data status notes, cleaning logs, and variable dictionaries.
+- `docs/`: data status notes, cleaning logs, variable dictionaries, reports, and figures.
 
 ## Reproducible Workflow
 
-Use Windows PowerShell and Python 3.12. The repository includes cleaned panels and final empirical outputs. Raw source files are not included.
+Use Python 3.12 or a recent Python 3 release. The repository includes cleaned panels and final empirical outputs, so raw source files are not needed for the main regressions.
 
-1. Use the included cleaned panels in `data/cleaned/base/` and `data/cleaned/final/`.
-2. Re-run final panel diagnostics with `code/final_empirical/02_make_final_panel_reports.ps1`.
-3. Run baseline regressions with `code/final_empirical/03_run_final_panel_regressions.py`.
-4. Run enhanced robustness and extension modules with scripts `04_*` through `09_*`.
-5. To rebuild everything from raw files, obtain the raw inputs listed below and place them in the same folder names expected by `code/data_pipeline/`.
-
-Python scripts can be run with:
+Install dependencies:
 
 ```powershell
-E:\Python312\python.exe code\final_empirical\03_run_final_panel_regressions.py
+python -m pip install -r requirements.txt
 ```
+
+Run the baseline fixed-effect regressions from the repository root:
+
+```powershell
+python code/final_empirical/03_run_final_panel_regressions.py
+```
+
+Regenerate the README coefficient chart:
+
+```powershell
+python code/final_empirical/10_make_readme_coefficient_chart.py
+```
+
+Optional final-panel diagnostics can be run with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File code/final_empirical/02_make_final_panel_reports.ps1
+```
+
+Enhanced robustness and extension modules are in `code/final_empirical/04_*` through `09_*`.
 
 ## Main Data Files
 
@@ -33,6 +68,14 @@ E:\Python312\python.exe code\final_empirical\03_run_final_panel_regressions.py
 - `data/cleaned/final/final_panel_v1_regready.csv`
 - `data/cleaned/final/final_panel_v2_enhanced.csv`
 - `data/cleaned/final/final_panel_v3_hardgreen.csv`
+
+## Main Result Files
+
+- `results/final_empirical/final_regression_key_summary.csv`
+- `results/final_empirical/final_regression_coefficients.csv`
+- `results/final_empirical/final_regression_model_summary.csv`
+- `results/final_empirical/final_event_study_coefficients.csv`
+- `results/final_empirical/final_panel_descriptive_stats.csv`
 
 ## Raw Inputs Used
 
@@ -56,7 +99,7 @@ The raw files used to construct the cleaned panels are not included in this repo
 
 ## Notes
 
-- The source research drafts and manuscript files are intentionally excluded.
+- Source research drafts and manuscript files are intentionally excluded.
 - Raw source tables, browser profiles, package caches, temporary render files, and local dependency folders are excluded.
 - Cleaned analysis panels are included so the empirical scripts can be run directly.
 - The repository does not require modifying any original local data source.

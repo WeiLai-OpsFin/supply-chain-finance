@@ -6,10 +6,10 @@ import numpy as np
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIR = ROOT / "results"
-REPORT_DIR = ROOT / "reports"
-LOG_DIR = ROOT / "logs"
+ROOT = Path(__file__).resolve().parents[2]
+RESULT_DIR = ROOT / "results" / "final_empirical"
+REPORT_DIR = ROOT / "docs"
+LOG_DIR = ROOT / "logs" / "final_empirical"
 for directory in [RESULT_DIR, REPORT_DIR, LOG_DIR]:
     directory.mkdir(parents=True, exist_ok=True)
 

@@ -7,17 +7,19 @@ import numpy as np
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PROJECT = ROOT.parent
-PANEL_PATH = ROOT / "cleaned" / "final_panel_v1_regready.csv"
-ENHANCED_PANEL_PATH = ROOT / "cleaned" / "final_panel_v2_enhanced.csv"
-RESULT_DIR = ROOT / "results"
-REPORT_DIR = ROOT / "reports"
-LOG_PATH = ROOT / "logs" / "enhance_empirical_design_log.txt"
+ROOT = Path(__file__).resolve().parents[2]
+FINAL_DATA_DIR = ROOT / "data" / "cleaned" / "final"
+RAW_SELECTED_DIR = ROOT / "data" / "raw_selected"
+PANEL_PATH = FINAL_DATA_DIR / "final_panel_v1_regready.csv"
+ENHANCED_PANEL_PATH = FINAL_DATA_DIR / "final_panel_v2_enhanced.csv"
+RESULT_DIR = ROOT / "results" / "final_empirical"
+REPORT_DIR = ROOT / "docs"
+LOG_DIR = ROOT / "logs" / "final_empirical"
+LOG_PATH = LOG_DIR / "enhance_empirical_design_log.txt"
 
 RESULT_DIR.mkdir(parents=True, exist_ok=True)
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
-(ROOT / "logs").mkdir(parents=True, exist_ok=True)
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def log(message: str) -> None:
@@ -298,7 +300,7 @@ def entropy_balance_weights(df: pd.DataFrame, treatment_col: str, covariates: li
 
 
 def merge_company_location(df: pd.DataFrame) -> pd.DataFrame:
-    info_path = PROJECT / "需要用到的数据" / "raw_selected" / "company_info" / "SC_EnterpriseInfo.xlsx"
+    info_path = RAW_SELECTED_DIR / "company_info" / "SC_EnterpriseInfo.xlsx"
     if not info_path.exists():
         df["ProvinceName"] = np.nan
         df["CityName"] = np.nan
@@ -686,11 +688,11 @@ def write_report(df: pd.DataFrame, key: pd.DataFrame, did: pd.DataFrame, placebo
         "",
         "## Not-Yet-Treated DID Diagnostic",
         "",
-        "Saved to `results/enhanced_notyet_did_event.csv`. This is a transparent cohort-based diagnostic rather than a final Callaway-Sant'Anna estimator.",
+        "Saved to `results/final_empirical/enhanced_notyet_did_event.csv`. This is a transparent cohort-based diagnostic rather than a final Callaway-Sant'Anna estimator.",
         "",
         "## Placebo Diagnostics",
         "",
-        "Saved to `results/enhanced_placebo_permutations.csv` and `results/enhanced_placebo_summary.csv`.",
+        "Saved to `results/final_empirical/enhanced_placebo_permutations.csv` and `results/final_empirical/enhanced_placebo_summary.csv`.",
     ]
 
     for _, r in placebo_summary.iterrows():

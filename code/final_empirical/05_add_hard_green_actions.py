@@ -7,15 +7,15 @@ import numpy as np
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PROJECT = ROOT.parent
-PANEL_PATH = ROOT / "cleaned" / "final_panel_v2_enhanced.csv"
-OUT_PANEL = ROOT / "cleaned" / "final_panel_v3_hardgreen.csv"
-RESULT_DIR = ROOT / "results"
-REPORT_DIR = ROOT / "reports"
-LOG_DIR = ROOT / "logs"
-RAW_EXTRA = ROOT / "raw_extra"
-COMPANY_INFO = PROJECT / "需要用到的数据" / "raw_selected" / "company_info" / "SC_EnterpriseInfo.xlsx"
+ROOT = Path(__file__).resolve().parents[2]
+FINAL_DATA_DIR = ROOT / "data" / "cleaned" / "final"
+PANEL_PATH = FINAL_DATA_DIR / "final_panel_v2_enhanced.csv"
+OUT_PANEL = FINAL_DATA_DIR / "final_panel_v3_hardgreen.csv"
+RESULT_DIR = ROOT / "results" / "final_empirical"
+REPORT_DIR = ROOT / "docs"
+LOG_DIR = ROOT / "logs" / "final_empirical"
+RAW_EXTRA = ROOT / "data" / "raw_extra"
+COMPANY_INFO = ROOT / "data" / "raw_selected" / "company_info" / "SC_EnterpriseInfo.xlsx"
 
 for directory in [RESULT_DIR, REPORT_DIR, LOG_DIR]:
     directory.mkdir(parents=True, exist_ok=True)
@@ -31,7 +31,7 @@ def log(message: str) -> None:
 
 
 def load_enhanced_module():
-    path = ROOT / "code" / "04_enhance_empirical_design.py"
+    path = ROOT / "code" / "final_empirical" / "04_enhance_empirical_design.py"
     spec = importlib.util.spec_from_file_location("enhanced_empirical_design", path)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Could not import {path}")

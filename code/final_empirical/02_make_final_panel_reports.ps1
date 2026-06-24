@@ -1,19 +1,25 @@
 $ErrorActionPreference = "Stop"
 
 if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
-    $ProjectRoot = (Get-Location).Path
-    $FinalRoot = Join-Path $ProjectRoot "最终实证框架"
+    $RepoRoot = (Get-Location).Path
 } else {
-    $FinalRoot = Split-Path -Parent $PSScriptRoot
-    $ProjectRoot = Split-Path -Parent $FinalRoot
+    $RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 }
 
-$PanelPath = Join-Path $FinalRoot "cleaned\final_panel_v1.csv"
-$QualityPath = Join-Path $FinalRoot "reports\final_panel_quality_report.md"
-$DictPath = Join-Path $FinalRoot "reports\variable_dictionary_final_panel.md"
-$YearSummaryPath = Join-Path $FinalRoot "results\final_panel_year_summary.csv"
-$MissingSummaryPath = Join-Path $FinalRoot "results\final_panel_missing_summary.csv"
-$CheckpointPath = Join-Path $FinalRoot "resume_checkpoint.md"
+$FinalDataDir = Join-Path $RepoRoot "data\cleaned\final"
+$ResultDir = Join-Path $RepoRoot "results\final_empirical"
+$DocDir = Join-Path $RepoRoot "docs"
+foreach ($dir in @($FinalDataDir, $ResultDir, $DocDir)) {
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
+}
+
+$PanelPath = Join-Path $FinalDataDir "final_panel_v1.csv"
+$QualityPath = Join-Path $DocDir "final_panel_quality_report.md"
+$DictPath = Join-Path $DocDir "variable_dictionary_final_panel.md"
+$YearSummaryPath = Join-Path $ResultDir "final_panel_year_summary.csv"
+$MissingSummaryPath = Join-Path $ResultDir "final_panel_missing_summary.csv"
+$CheckpointPath = Join-Path $DocDir "resume_checkpoint.md"
+
 
 function Key-Of {
     param($Firm, $Year)
@@ -117,7 +123,7 @@ $qualityLines = @(
     "",
     "## Recommended file",
     "",
-    "- cleaned/final_panel_v1.csv",
+    "- data/cleaned/final/final_panel_v1.csv",
     "",
     "## Construction principle",
     "",
@@ -163,7 +169,7 @@ Set-Content -Path $QualityPath -Value $qualityLines -Encoding UTF8
 $dictLines = @(
     "# Variable Dictionary: Final Panel for main2026 v1",
     "",
-    "Recommended data file: cleaned/final_panel_v1.csv",
+    "Recommended data file: data/cleaned/final/final_panel_v1.csv",
     "",
     "| Variable | Meaning | Suggested use |",
     "|---|---|---|",
@@ -205,7 +211,7 @@ $checkpointLines = @(
     "Current status: final empirical mother panel v1 has been created.",
     "",
     "Key file:",
-    "- cleaned/final_panel_v1.csv",
+    "- data/cleaned/final/final_panel_v1.csv",
     "",
     "Do not rerun the full builder unless variables need to be reconstructed. Use this panel for the next regression stage.",
     "",

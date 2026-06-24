@@ -14,11 +14,11 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PANEL_PATH = ROOT / "cleaned" / "final_panel_v3_hardgreen.csv"
-RESULT_DIR = ROOT / "results"
-REPORT_DIR = ROOT / "reports"
-LOG_DIR = ROOT / "logs"
+ROOT = Path(__file__).resolve().parents[2]
+PANEL_PATH = ROOT / "data" / "cleaned" / "final" / "final_panel_v3_hardgreen.csv"
+RESULT_DIR = ROOT / "results" / "final_empirical"
+REPORT_DIR = ROOT / "docs"
+LOG_DIR = ROOT / "logs" / "final_empirical"
 
 for directory in [RESULT_DIR, REPORT_DIR, LOG_DIR]:
     directory.mkdir(parents=True, exist_ok=True)
@@ -34,7 +34,7 @@ def log(message: str) -> None:
 
 
 def load_enhanced_module():
-    path = ROOT / "code" / "04_enhance_empirical_design.py"
+    path = ROOT / "code" / "final_empirical" / "04_enhance_empirical_design.py"
     spec = importlib.util.spec_from_file_location("enhanced_empirical_design", path)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Could not import {path}")

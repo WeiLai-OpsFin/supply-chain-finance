@@ -7,16 +7,18 @@ import numpy as np
 import pandas as pd
 
 
-ROOT = Path(r".")
-PANEL_PATH = ROOT / "cleaned" / "final_panel_v1.csv"
-REGREADY_PATH = ROOT / "cleaned" / "final_panel_v1_regready.csv"
-RESULT_DIR = ROOT / "results"
-REPORT_DIR = ROOT / "reports"
-LOG_PATH = ROOT / "logs" / "run_final_panel_regressions_log.txt"
+ROOT = Path(__file__).resolve().parents[2]
+FINAL_DATA_DIR = ROOT / "data" / "cleaned" / "final"
+PANEL_PATH = FINAL_DATA_DIR / "final_panel_v1.csv"
+REGREADY_PATH = FINAL_DATA_DIR / "final_panel_v1_regready.csv"
+RESULT_DIR = ROOT / "results" / "final_empirical"
+REPORT_DIR = ROOT / "docs"
+LOG_DIR = ROOT / "logs" / "final_empirical"
+LOG_PATH = LOG_DIR / "run_final_panel_regressions_log.txt"
 
 RESULT_DIR.mkdir(parents=True, exist_ok=True)
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
-(ROOT / "logs").mkdir(parents=True, exist_ok=True)
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def log(message: str) -> None:
@@ -403,7 +405,7 @@ def write_report(df: pd.DataFrame, key_df: pd.DataFrame, event_df: pd.DataFrame)
         "",
         "## Data",
         "",
-        "- Main data: `cleaned/final_panel_v1_regready.csv`.",
+        "- Main data: `data/cleaned/final/final_panel_v1_regready.csv`.",
         "- Unit: firm-year.",
         f"- Rows in mother panel: {len(df):,}.",
         f"- Firms: {df['firm_id'].nunique():,}.",
@@ -465,11 +467,11 @@ def write_report(df: pd.DataFrame, key_df: pd.DataFrame, event_df: pd.DataFrame)
         "",
         "## Output Files",
         "",
-        "- `results/final_regression_key_summary.csv`",
-        "- `results/final_regression_coefficients.csv`",
-        "- `results/final_regression_model_summary.csv`",
-        "- `results/final_event_study_coefficients.csv`",
-        "- `results/final_panel_descriptive_stats.csv`",
+        "- `results/final_empirical/final_regression_key_summary.csv`",
+        "- `results/final_empirical/final_regression_coefficients.csv`",
+        "- `results/final_empirical/final_regression_model_summary.csv`",
+        "- `results/final_empirical/final_event_study_coefficients.csv`",
+        "- `results/final_empirical/final_panel_descriptive_stats.csv`",
     ]
 
     event_path = RESULT_DIR / "final_event_study_coefficients.csv"

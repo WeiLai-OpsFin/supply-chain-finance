@@ -10,11 +10,11 @@ import pandas as pd
 from sklearn.model_selection import GroupKFold
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PANEL_PATH = ROOT / "cleaned" / "final_panel_v3_hardgreen.csv"
-RESULT_DIR = ROOT / "results"
-REPORT_DIR = ROOT / "reports"
-LOG_DIR = ROOT / "logs"
+ROOT = Path(__file__).resolve().parents[2]
+PANEL_PATH = ROOT / "data" / "cleaned" / "final" / "final_panel_v3_hardgreen.csv"
+RESULT_DIR = ROOT / "results" / "final_empirical"
+REPORT_DIR = ROOT / "docs"
+LOG_DIR = ROOT / "logs" / "final_empirical"
 
 for directory in [RESULT_DIR, REPORT_DIR, LOG_DIR]:
     directory.mkdir(parents=True, exist_ok=True)
@@ -39,8 +39,8 @@ def load_module(name: str, path: Path):
     return module
 
 
-DML = load_module("dml_main_evidence", ROOT / "code" / "07_dml_main_evidence.py")
-MOD = load_module("enhanced_empirical_design", ROOT / "code" / "04_enhance_empirical_design.py")
+DML = load_module("dml_main_evidence", ROOT / "code" / "final_empirical" / "07_dml_main_evidence.py")
+MOD = load_module("enhanced_empirical_design", ROOT / "code" / "final_empirical" / "04_enhance_empirical_design.py")
 
 
 def p_norm(t_value: float) -> float:

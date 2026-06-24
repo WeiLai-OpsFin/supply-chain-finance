@@ -1,6 +1,6 @@
 # Variable Dictionary: Final Panel for main2026 v1
 
-Recommended data file: cleaned/final_panel_v1.csv
+Recommended data file: data/cleaned/final/final_panel_v1.csv
 
 | Variable | Meaning | Suggested use |
 |---|---|---|

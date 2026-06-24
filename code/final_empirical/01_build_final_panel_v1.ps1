@@ -1,19 +1,18 @@
 $ErrorActionPreference = "Stop"
 
 if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
-    $ProjectRoot = (Get-Location).Path
-    $FinalRoot = Join-Path $ProjectRoot "最终实证框架"
+    $RepoRoot = (Get-Location).Path
 } else {
-    $FinalRoot = Split-Path -Parent $PSScriptRoot
-    $ProjectRoot = Split-Path -Parent $FinalRoot
+    $RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 }
 
 function Resolve-ProjectFile {
     param([string]$FileName)
-    $hits = @(Get-ChildItem -Path $ProjectRoot -Recurse -File -Filter $FileName | Sort-Object FullName)
+    $hits = @(Get-ChildItem -Path $RepoRoot -Recurse -File -Filter $FileName | Sort-Object FullName)
     if ($hits.Count -eq 0) { throw "Required file not found under project root: $FileName" }
     return $hits[0].FullName
 }
+
 
 $BasePath = Resolve-ProjectFile "regression_panel_baseline_2016_2024_nonfinancial_winsor_credit.csv"
 $V3Path = Resolve-ProjectFile "ai_scf_greenwashing_panel_v3_loggw.csv"
@@ -21,12 +20,20 @@ $BusinessPath = Resolve-ProjectFile "scf_business_stat.csv"
 $DigitalDetailPath = Resolve-ProjectFile "scf_digital_detail.csv"
 $LowCarbonPath = Resolve-ProjectFile "scf_lowcarbon_regression_panel.csv"
 
-$OutPath = Join-Path $FinalRoot "cleaned\final_panel_v1.csv"
-$QualityPath = Join-Path $FinalRoot "reports\final_panel_quality_report.md"
-$DictPath = Join-Path $FinalRoot "reports\variable_dictionary_final_panel.md"
-$YearSummaryPath = Join-Path $FinalRoot "results\final_panel_year_summary.csv"
-$MissingSummaryPath = Join-Path $FinalRoot "results\final_panel_missing_summary.csv"
-$LogPath = Join-Path $FinalRoot "logs\build_final_panel_v1_log.txt"
+$FinalDataDir = Join-Path $RepoRoot "data\cleaned\final"
+$ResultDir = Join-Path $RepoRoot "results\final_empirical"
+$DocDir = Join-Path $RepoRoot "docs"
+$LogDir = Join-Path $RepoRoot "logs\final_empirical"
+foreach ($dir in @($FinalDataDir, $ResultDir, $DocDir, $LogDir)) {
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
+}
+
+$OutPath = Join-Path $FinalDataDir "final_panel_v1.csv"
+$QualityPath = Join-Path $DocDir "final_panel_quality_report.md"
+$DictPath = Join-Path $DocDir "variable_dictionary_final_panel.md"
+$YearSummaryPath = Join-Path $ResultDir "final_panel_year_summary.csv"
+$MissingSummaryPath = Join-Path $ResultDir "final_panel_missing_summary.csv"
+$LogPath = Join-Path $LogDir "build_final_panel_v1_log.txt"
 
 function Write-Log {
     param([string]$Message)
@@ -715,7 +722,7 @@ $qualityLines = @(
     "",
     "## Recommended file",
     "",
-    "- 'cleaned/final_panel_v1.csv'",
+    "- 'data/cleaned/final/final_panel_v1.csv'",
     "",
     "## Construction principle",
     "",
@@ -759,15 +766,15 @@ $qualityLines = @(
     "",
     "## Side outputs",
     "",
-    "- 'results/final_panel_year_summary.csv'",
-    "- 'results/final_panel_missing_summary.csv'"
+    "- 'results/final_empirical/final_panel_year_summary.csv'",
+    "- 'results/final_empirical/final_panel_missing_summary.csv'"
 )
 $qualityLines | Out-File -FilePath $QualityPath -Encoding UTF8
 
 $dictLines = @(
     "# Variable Dictionary: Final Panel for main2026 v1",
     "",
-    "Recommended data file: 'cleaned/final_panel_v1.csv'",
+    "Recommended data file: 'data/cleaned/final/final_panel_v1.csv'",
     "",
     "| Variable | Meaning | Suggested use |",
     "|---|---|---|",
@@ -818,4 +825,3 @@ Write-Log "Final panel exported: $OutPath"
 Write-Log "Quality report exported: $QualityPath"
 Write-Log "Variable dictionary exported: $DictPath"
 Write-Log "Done."
-

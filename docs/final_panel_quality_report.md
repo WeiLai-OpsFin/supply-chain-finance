@@ -4,7 +4,7 @@ Generated: 2026-06-14 15:16:51
 
 ## Recommended file
 
-- cleaned/final_panel_v1.csv
+- data/cleaned/final/final_panel_v1.csv
 
 ## Construction principle
 

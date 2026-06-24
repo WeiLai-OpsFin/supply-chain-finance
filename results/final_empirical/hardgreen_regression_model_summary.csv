@@ -1,0 +1,13 @@
+model,label,outcome,n,clusters,r2_within_or_ols,fixed_effects,firm_trend,weights,key_terms
+HG01,"Hard official GW, baseline Digital dummy",Greenwashing_hardofficial_w,27800,5264,0.009562743085232084,firm_id+year,False,none,L1_Digital_SCF
+HG02,"Hard official GW, digital content ratio",Greenwashing_hardofficial_w,27800,5264,0.009526589112210049,firm_id+year,False,none,L1_DigitalContentRatio_log_zfill
+HG03,"Hard official GW, firm trend",Greenwashing_hardofficial_w,27800,5264,0.0024660359628490003,firm_id+year,True,none,L1_Digital_SCF
+HG04,"Hard official GW, dynamic controls",Greenwashing_hardofficial_w,23099,4914,0.06284363660117631,firm_id+year,False,none,L1_Digital_SCF
+HG05,Residual GW plus official action control,Greenwashing_resid_fey_w,27800,5264,0.0016136306634314534,firm_id+year,False,none,L1_Digital_SCF; HardGreenActionIndex
+HG06,Hard green action index outcome,HardGreenActionIndex,27800,5264,0.006989939877504736,firm_id+year,False,none,L1_Digital_SCF
+HG07,Official green action ever outcome,OfficialGreenActionEver,27800,5264,0.005999874017837303,firm_id+year,False,none,L1_Digital_SCF
+HG08,Green factory ever outcome,GreenFactoryEver,27800,5264,0.005209998698157192,firm_id+year,False,none,L1_Digital_SCF
+HG09,GSC official demo ever outcome,GSCDemoOfficialEver,27800,5264,0.004834395619538245,firm_id+year,False,none,L1_Digital_SCF
+HG11,Green talk with hard action control,GreenTalk_log_w,27800,5264,0.03063455315669461,firm_id+year,False,none,L1_Digital_SCF; HardGreenActionIndex
+HG12,Green action with official action control,GreenAction_log_w,27800,5264,0.01112019221590066,firm_id+year,False,none,L1_Digital_SCF; OfficialGreenActionEver
+HG13,Future persistent placebo on hard official GW,Greenwashing_hardofficial_w,22692,4902,0.010661697856305996,firm_id+year,False,none,F1_Persistent_Digital_SCF

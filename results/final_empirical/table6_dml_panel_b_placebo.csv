@@ -1,0 +1,9 @@
+Placebo,Ensemble DML,Sig learners at 10%,N
+Future Digital_SCF -> residual greenwashing,"0.0660***
+(3.30)",4/4,9421
+Future persistent Digital_SCF -> residual greenwashing,"0.1294***
+(4.28)",4/4,9514
+Future Digital_SCF -> hard-official greenwashing,"0.0122
+(0.35)",0/4,9421
+Future persistent Digital_SCF -> hard-official greenwashing,"0.0874
+(1.57)",2/4,9514

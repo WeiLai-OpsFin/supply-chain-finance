@@ -1,0 +1,31 @@
+Outcome,Finance controls,Finance controls N,Dynamic controls,Dynamic controls N,Lagged talk/action,Lagged talk/action N,Supply + digital controls,Supply + digital controls N,Text-augmented controls,Text-augmented controls N
+Residual greenwashing,"0.0670***
+(3.96)",27800,"0.0504***
+(3.20)",23099,"0.0148
+(1.06)",23099,"0.0139
+(1.00)",22876,"0.0190
+(0.69)",22876
+Hard-official greenwashing,"0.0615**
+(2.57)",27800,"0.0429*
+(1.92)",23099,"0.0149
+(0.68)",23099,"0.0168
+(0.77)",22876,"0.0511
+(1.32)",22876
+Green talk,"0.0691***
+(3.90)",27800,"0.0504***
+(3.02)",23099,"0.0100
+(0.69)",23099,"0.0107
+(0.74)",22876,"0.0192
+(0.68)",22876
+Green action,"-0.0376
+(-0.33)",27800,"-0.0340
+(-0.29)",23099,"-0.2261**
+(-2.06)",23099,"-0.2175**
+(-2.01)",22876,"-0.0995
+(-0.50)",22876
+Hard green action,"0.0085
+(0.45)",27800,"0.0116
+(0.63)",23099,"-0.0048
+(-0.26)",23099,"-0.0049
+(-0.27)",22876,"-0.0269
+(-0.91)",22876

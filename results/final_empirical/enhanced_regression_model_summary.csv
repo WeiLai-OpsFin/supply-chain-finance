@@ -1,0 +1,17 @@
+model,label,outcome,n,clusters,r2_within_or_ols,fixed_effects,firm_trend,weights,key_terms
+H01,"Improved residual GW, baseline Digital dummy",Greenwashing_resid_fey_w,27800,5264,0.0010269531323320313,firm_id+year,False,none,L1_Digital_SCF
+H02,"Improved residual GW, digital content ratio",Greenwashing_resid_fey_w,27800,5264,0.0009849735836794382,firm_id+year,False,none,L1_DigitalContentRatio_log_zfill
+H03,"Improved residual GW, persistent treatment",Greenwashing_resid_fey_w,27800,5264,6.232825366159211e-05,firm_id+year,False,none,L1_Persistent_Digital_SCF
+H04,"Improved residual GW, post first persistent disclosure",Greenwashing_resid_fey_w,27800,5264,1.2435988531511732e-05,firm_id+year,False,none,PostPersistent_Digital_SCF
+H05,Firm + industry-year FE,Greenwashing_resid_fey_w,27800,5264,0.0014922097121629063,firm_id+industry_year,False,none,L1_Digital_SCF
+H06,Firm + province-year FE,Greenwashing_resid_fey_w,27800,5264,0.0011126782127325319,firm_id+province_year,False,none,L1_Digital_SCF
+H07,Firm + year FE + firm trend,Greenwashing_resid_fey_w,27800,5264,0.008178271825308281,firm_id+year,True,none,L1_Digital_SCF
+H08,Dynamic controls: lagged GW and pretrend,Greenwashing_resid_fey_w,23099,4914,0.05795535518917194,firm_id+year,False,none,L1_Digital_SCF
+H09,EB-weighted baseline Digital dummy,Greenwashing_resid_fey_w,23099,4914,0.05703676087593845,firm_id+year,False,EB_weight_L1_Digital,L1_Digital_SCF
+H10,EB-weighted persistent treatment,Greenwashing_resid_fey_w,23099,4914,0.055639759921440435,firm_id+year,False,EB_weight_L1_Persistent,L1_Persistent_Digital_SCF
+H11,Green talk with persistent treatment,GreenTalk_log_w,27800,5264,0.02181967439407162,firm_id+year,False,none,L1_Persistent_Digital_SCF
+H12,Green action with persistent treatment,GreenAction_log_w,27800,5264,0.008088456685263146,firm_id+year,False,none,L1_Persistent_Digital_SCF
+H13,Future persistent placebo,Greenwashing_resid_fey_w,22692,4902,0.004160876336430586,firm_id+year,False,none,F1_Persistent_Digital_SCF
+PE01,Persistent event: residual greenwashing,Greenwashing_resid_fey_w,3684,593,0.04492403089893382,firm_id+year,False,none,P_event_m3; P_event_m2; P_event_p0; P_event_p1; P_event_p2; P_event_p3
+PE02,Persistent event: green talk,GreenTalk_log_w,3684,593,0.077616872100159,firm_id+year,False,none,P_event_m3; P_event_m2; P_event_p0; P_event_p1; P_event_p2; P_event_p3
+PE03,Persistent event: green action,GreenAction_log_w,3684,593,0.021855433292173765,firm_id+year,False,none,P_event_m3; P_event_m2; P_event_p0; P_event_p1; P_event_p2; P_event_p3

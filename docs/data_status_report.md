@@ -71,7 +71,7 @@ GreenAction_log = GSC_action_score + ln(1 + Env_treat_expense) + ln(1 + Carbon_r
 
 - `Greenwashing_log_w` 是当前推荐用于基准回归和机制检验的被解释变量。
 - 旧版 `Greenwashing` 仍保留在中间面板中，构造为 `yearly_z(GreenTalk_raw) - yearly_z(GreenAction_raw)`，可作为后续稳健性或口径对比。
-- Python/R 可用后，可以再复核 PowerShell 版 log、年度标准化和缩尾结果，但当前最终面板已经包含可直接回归的 log 口径变量。
+- 可以再复核 Python 版 log、年度标准化和缩尾结果，但当前最终面板已经包含可直接回归的 log 口径变量。
 
 ## 商业信用机制变量
 
@@ -99,14 +99,14 @@ GreenAction_log = GSC_action_score + ln(1 + Env_treat_expense) + ln(1 + Carbon_r
 - R；
 - Node；
 - cscript；
-- 新开 PowerShell 进程；
-- PowerShell `Add-Type`。
+- 新开受限 shell 进程；
+- 动态编译扩展组件。
 
-所以本次清洗使用了当前 PowerShell 会话可执行的脚本。所有源数据只读，所有产物写在项目目录。
+所以本次清洗脚本已统一改为 Python。所有源数据只读，所有产物写在项目目录。
 
 ## 下一步建议
 
 1. 用 `regression_panel_baseline_2016_2024_nonfinancial_winsor_credit.csv` 跑基准回归和融资约束机制。
 2. 用 `regression_panel_transparency_2016_2024_nonfinancial_winsor_credit.csv` 跑供应链透明度机制。
 3. 后续补滞后一期、替代漂绿口径、替代 AI_SCF 口径和异质性检验。
-4. Python/R 可用后，可复核 PowerShell 版 log 和缩尾计算。
+4. 可复核 Python 版 log 和缩尾计算。

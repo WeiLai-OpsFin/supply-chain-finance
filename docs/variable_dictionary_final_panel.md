@@ -10,7 +10,7 @@ Recommended data file: data/cleaned/final/final_panel_v1.csv
 | AI_SCF | AI-enabled supply chain finance dummy | AI-era extension / technology split |
 | BigData_SCF / Blockchain_SCF / CloudComputing_SCF | Technology-split SCF dummies | Technology heterogeneity |
 | SCF_keyword_ratio | SCF keyword frequency ratio normalized by source text length | Text-length-adjusted robustness |
-| SCF_keyword_log | ln(1 + SCF keyword total), computed in PowerShell with an arithmetic log approximation | Continuous SCF intensity |
+| SCF_keyword_log | ln(1 + SCF keyword total), computed in Python | Continuous SCF intensity |
 | DigitalContentRatio_log | ln(1 + digital SCF content ratio) | Continuous digital SCF intensity |
 | L1_Digital_SCF | One-year lag of Digital_SCF | Preferred baseline timing |
 | L1_AI_SCF | One-year lag of AI_SCF | Lagged AI extension |

@@ -16,35 +16,35 @@ All copied raw extracts, intermediate CSVs, cleaned panels, dictionaries, and lo
 
 ## Current Environment Note
 
-On 2026-06-11, local `python.exe`, `py.exe`, `node.exe`, and `Rscript.exe` were blocked by Windows group policy. Therefore the project includes:
+On 2026-06-11, local `python.exe`, `py.exe`, `node.exe`, and `Rscript.exe` were blocked by Windows group policy. The pipeline has since been converted to Python so the repository no longer depends on shell-specific bridge scripts.
 
 - Python scripts as the main reproducible research pipeline.
-- PowerShell bridge scripts that can run in the current environment to extract selected zip files and convert simple CSMAR `.xlsx` files to CSV.
+- Python bridge scripts that extract selected zip files and convert simple CSMAR `.xlsx` files to CSV.
 
 ## Suggested Run Order
 
-PowerShell bridge:
+Python bridge:
 
-```powershell
-.\00_extract_selected_zips.ps1
-.\01_convert_xlsx_to_csv.ps1
-.\02_build_panel_from_csv.ps1
-.\03_finalize_core_panel.ps1
-.\04_standardize_greenwashing_ps.ps1
-.\05_merge_fin_controls.ps1
-.\06_make_quality_summary.ps1
-.\07_build_log_greenwashing.ps1
-.\09_make_regression_panels_fast.ps1
-.\10_winsorize_regression_panels_fast.ps1
-.\11_filter_financial_firms.ps1
-.\12_extract_trade_credit_mechanism.ps1
-.\13_merge_trade_credit_mechanism.ps1
-.\14_make_transparency_credit_panel.ps1
+```console
+python 00_extract_selected_zips.py
+python 01_convert_xlsx_to_csv.py
+python 02_build_panel_from_csv.py
+python 03_finalize_core_panel.py
+python 04_standardize_greenwashing.py
+python 05_merge_fin_controls.py
+python 06_make_quality_summary.py
+python 07_build_log_greenwashing.py
+python 09_make_regression_panels_fast.py
+python 10_winsorize_regression_panels_fast.py
+python 11_filter_financial_firms.py
+python 12_extract_trade_credit_mechanism.py
+python 13_merge_trade_credit_mechanism.py
+python 14_make_transparency_credit_panel.py
 ```
 
-Python main pipeline, once Python is available:
+Python main pipeline:
 
-```powershell
+```console
 python 01_clean_scf.py
 python 02_clean_greenwashing.py
 python 03_build_panel.py

@@ -38,26 +38,26 @@ Use Python 3.12 or a recent Python 3 release. The repository includes cleaned pa
 
 Install dependencies:
 
-```powershell
+```console
 python -m pip install -r requirements.txt
 ```
 
 Run the baseline fixed-effect regressions from the repository root:
 
-```powershell
+```console
 python code/final_empirical/03_run_final_panel_regressions.py
 ```
 
 Regenerate the README coefficient chart:
 
-```powershell
+```console
 python code/final_empirical/10_make_readme_coefficient_chart.py
 ```
 
 Optional final-panel diagnostics can be run with:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File code/final_empirical/02_make_final_panel_reports.ps1
+```console
+python code/final_empirical/02_make_final_panel_reports.py
 ```
 
 Enhanced robustness and extension modules are in `code/final_empirical/04_*` through `09_*`.
